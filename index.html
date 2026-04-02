@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardik | Ultra Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0f2027;
+    --text: #fff;
+    --card: rgba(255,255,255,0.08);
+}
+
+.dark {
+    --bg: #000;
+}
+
+body {
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* Particle canvas */
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* Header */
+header {
+    text-align:center;
+    padding:60px 20px;
+}
+
+/* Typing */
+.typing {
+    height:25px;
+    margin-top:10px;
+}
+
+/* Buttons */
+.toggle-btn, .music-btn {
+    position:fixed;
+    top:15px;
+    padding:8px 12px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.toggle-btn { right:15px; }
+.music-btn { left:15px; }
+
+/* Card */
+.container {
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card {
+    background:var(--card);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+}
+
+/* Skills Bars */
+.skill {
+    margin:10px 0;
+}
+
+.bar {
+    height:8px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#ff7b54,#ff416c);
+    transition:1.5s;
+}
+
+/* Instagram */
+.instagram-btn {
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    border-radius:25px;
+    background:linear-gradient(45deg,#feda75,#d62976,#962fbf);
+    color:white;
+    text-decoration:none;
+}
+
+/* Chat Button */
+.chat-btn {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff416c;
+    color:white;
+    padding:12px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+/* Chat Box */
+.chat-box {
+    position:fixed;
+    bottom:80px;
+    right:20px;
+    width:250px;
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+}
+
+/* Cursor Glow */
+.cursor {
+    position:fixed;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#ff416c;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+<button class="toggle-btn" onclick="toggleDark()">🌙</button>
+
+<header>
+<h1>Hi, I'm Hardik 👋</h1>
+<div class="typing" id="typing"></div>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>About Me</h2>
+<p>I'm Hardik from Haryana. A self-motivated person who loves growth, creativity, and meeting new people.</p>
+
+<h2>Skills</h2>
+
+<div class="skill">Video Editing
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">Creative Editing
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+<div class="skill">Content Creation
+<div class="bar"><div class="fill" style="width:80%"></div></div>
+</div>
+
+<h2>Connect</h2>
+<a href="https://www.instagram.com/apexhardik?igsh=M2F5bDg1d3pnbTJq" target="_blank" class="instagram-btn">📸 Instagram</a>
+
+</div>
+</div>
+
+<!-- Chat -->
+<div class="chat-btn" onclick="toggleChat()">💬</div>
+<div class="chat-box" id="chatBox">
+<p>Hey! 👋</p>
+<p>Thanks for visiting my site 😊</p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+<source src="YOUR-MUSIC-LINK.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Typing
+const text=["Editor 🎬","Football Lover ⚽","Chess Player ♟"];
+let i=0,j=0,del=false;
+
+function type(){
+let t=text[i];
+document.getElementById("typing").innerHTML=t.substring(0,j);
+
+if(!del) j++; else j--;
+
+if(j==t.length) del=true;
+if(j==0){del=false;i=(i+1)%text.length;}
+
+setTimeout(type,100);
+}
+type();
+
+// Dark
+function toggleDark(){document.body.classList.toggle("dark");}
+
+// Music
+const music=document.getElementById("music");
+function toggleMusic(){music.paused?music.play():music.pause();}
+
+// Chat
+function toggleChat(){
+let box=document.getElementById("chatBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+// Cursor glow
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+// Particles
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:1,vy:1});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+
+if(p.x>canvas.width||p.x<0)p.vx*=-1;
+if(p.y>canvas.height||p.y<0)p.vy*=-1;
+
+ctx.fillRect(p.x,p.y,2,2);
+});
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
